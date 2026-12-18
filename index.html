@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07172d">
+<title>For Yalda — Happy Birthday</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap');
+:root{--navy:#07172d;--navy2:#102b4b;--blue:#173d61;--gold:#e4c47d;--gold2:#b88c45;--cream:#f6edda;--ink:#243247}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--navy);color:#f8f2e7}
+body{font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#app{min-height:100svh;position:relative;isolation:isolate}
+#app:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 75% 15%,#245077 0%,transparent 42%),radial-gradient(ellipse at 12% 85%,#173b5b 0%,transparent 42%),linear-gradient(135deg,#061326,#102b49 58%,#07172d)}
+#app:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.38;background-image:radial-gradient(1px 1px at 10% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 32% 72%,#f2d89a 98%,transparent),radial-gradient(1px 1px at 78% 30%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 82%,#f2d89a 98%,transparent),radial-gradient(1px 1px at 55% 12%,#fff 98%,transparent);background-size:230px 190px}
+.page{display:none;min-height:100svh;padding:clamp(22px,5vw,60px);animation:fade .55s ease both}.page.active{display:flex}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gold{color:var(--gold)}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:#e5ca8d}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif}
+button,.nav-btn{border:1px solid rgba(228,196,125,.8);background:linear-gradient(135deg,rgba(228,196,125,.19),rgba(184,140,69,.08));color:#f7e7c2;padding:13px 25px;border-radius:4px;letter-spacing:.08em;transition:.25s}
+button:hover,.nav-btn:hover{background:rgba(228,196,125,.28);transform:translateY(-2px);box-shadow:0 8px 25px #0004}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.back{position:absolute;top:24px;left:24px;padding:9px 16px;font-size:.8rem}
+.menu{align-items:flex-start;justify-content:center;flex-direction:column;position:relative}
+.menu-title{align-self:center;text-align:center;margin:2vh 0 0;max-width:900px}
+.menu-title h1{font-size:clamp(3.2rem,9vw,7.6rem);line-height:.83;margin:14px 0;color:#f6e8ca;font-weight:500;text-shadow:0 5px 35px #0008}
+.menu-title .line2{display:block;color:var(--gold);font-style:italic}
+.menu-nav{display:flex;flex-direction:column;gap:13px;margin:clamp(48px,12vh,110px) 0 0 clamp(0px,8vw,130px);width:min(270px,85vw)}
+.menu-nav button{text-align:left;font-family:'Cormorant Garamond',serif;font-size:1.55rem;padding:13px 22px}
+.menu-nav button:before{content:"✦";color:var(--gold);margin-right:15px;font-size:.9rem}
+.corner{position:absolute;right:5vw;bottom:5vh;font-family:'Cormorant Garamond',serif;color:#e5cb91;font-style:italic;opacity:.75;font-size:1.2rem}
+.center{align-items:center;justify-content:center;text-align:center;flex-direction:column}
+.welcome-card{max-width:760px;padding:clamp(28px,6vw,65px);border:1px solid #d6b66e88;background:linear-gradient(145deg,#173b5dcc,#07172dcc);box-shadow:0 20px 70px #0005;position:relative}
+.welcome-card:before,.welcome-card:after{content:"✧";position:absolute;color:var(--gold);font-size:2rem}.welcome-card:before{top:12px;left:18px}.welcome-card:after{bottom:12px;right:18px}
+.welcome-card h2{font-size:clamp(2.4rem,7vw,5rem);font-weight:500;margin:10px 0 28px;color:#f8e9c8}
+.star-wrap{width:min(820px,100%);display:flex;flex-direction:column;align-items:center;gap:22px}
+.star-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,8vw,90px);width:100%}
+.star-choice{display:flex;flex-direction:column;align-items:center;gap:18px}
+.star-art{width:clamp(110px,21vw,190px);aspect-ratio:1;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 25px #e6c16c55)}
+.star-art:before{content:"";position:absolute;inset:7%;background:linear-gradient(145deg,#fff1b7,#d5a74e 50%,#8d622d);clip-path:polygon(50% 0%,61% 35%,98% 36%,69% 58%,80% 96%,50% 73%,20% 96%,31% 58%,2% 36%,39% 35%);transform:rotate(var(--rot,0deg))}
+.star-art:after{content:"";position:absolute;inset:25%;background:linear-gradient(140deg,#fff7d5,#e8c66d);clip-path:polygon(50% 0%,61% 35%,98% 36%,69% 58%,80% 96%,50% 73%,20% 96%,31% 58%,2% 36%,39% 35%);opacity:.7}
+.star-choice:nth-child(2) .star-art{--rot:8deg}
+.star-panel{border:1px solid #dfbf7888;padding:22px 26px;background:#0b2038cc;max-width:470px;width:100%}
+.star-panel h2{font-size:2.4rem;margin:0;color:var(--gold);font-style:italic}.star-panel p{margin:4px 0 0;color:#f8eedb}
+.dialogue-card{max-width:760px;border:1px solid #d9b96f88;background:linear-gradient(140deg,#143657e8,#08182beF);padding:clamp(28px,6vw,62px);text-align:center;box-shadow:0 20px 60px #0005}
+.dialogue-card h2{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:500;color:#f7e7c8;margin:0 0 20px}
+.dialogue-card p{font-size:clamp(1rem,2.4vw,1.25rem);line-height:1.8;color:#e6e9e9}
+.scene-page{align-items:center;justify-content:center;position:relative}
+.scene{width:min(1120px,100%);min-height:min(700px,82svh);display:grid;grid-template-columns:1fr 1.08fr;border:1px solid #d7b86f99;box-shadow:0 25px 80px #0007;overflow:hidden;background:#0b2038}
+.scene-art{position:relative;min-height:480px;overflow:hidden;background:linear-gradient(180deg,#0a2341 0%,#173e5a 65%,#0a1c30 100%)}
+.scene-art.sea{background:radial-gradient(circle at 72% 23%,#f2dca6 0 4%,#eacb83 4.5% 5%,transparent 5.5%),linear-gradient(180deg,#0a1d37 0%,#173b5a 60%,#0b1c2b 61%,#0d2b40 100%)}
+.scene-art.sea:before{content:"";position:absolute;left:-15%;right:-10%;bottom:18%;height:28%;border-radius:50%;background:repeating-linear-gradient(180deg,#d9bd7a22 0 2px,transparent 3px 15px);transform:rotate(-4deg)}
+.scene-art.sea:after{content:"";position:absolute;left:12%;bottom:12%;width:78px;height:135px;border:2px solid #d9bd7a;border-radius:40% 40% 5px 5px;background:linear-gradient(#e9c77c66,#f1dba322);box-shadow:0 0 35px #e4c47d77}
+.scene-art.library{background:linear-gradient(90deg,#241d24,#0c2338 48%,#101b2a)}
+.scene-art.library:before{content:"";position:absolute;left:12%;top:9%;width:62%;height:66%;border:10px solid #765633;border-radius:48% 48% 4px 4px;background:radial-gradient(circle at 50% 25%,#d9c58a 0 2%,transparent 3%),linear-gradient(180deg,#263f58,#10273e 65%,#0c1a2a);box-shadow:inset 0 0 0 4px #d8b56e,0 0 25px #0008}
+.scene-art.library:after{content:"";position:absolute;bottom:0;left:0;right:0;height:22%;background:repeating-linear-gradient(90deg,#593f2b 0 16%,#9a7043 16% 17%,#2b2830 17% 19%);border-top:8px solid #b68b53}
+.lantern{position:absolute;z-index:2;left:13%;bottom:20%;width:58px;height:82px;border:2px solid #d9b86f;border-radius:15px 15px 8px 8px;background:linear-gradient(90deg,#d6ad5b33,#fff2c355,#9a6d2b33);box-shadow:0 0 34px #e4c47d77}
+.lantern:before{content:"";position:absolute;left:15px;right:15px;top:-15px;height:15px;border:2px solid #d9b86f;border-bottom:0;border-radius:20px 20px 0 0}
+.scene-copy{padding:clamp(25px,5vw,58px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#102b47,#07172d)}
+.scene-copy h2{font-size:clamp(2.5rem,5vw,4rem);font-weight:500;color:var(--gold);margin:0 0 15px}
+.scene-copy p{font-family:'Vazirmatn',sans-serif;direction:rtl;text-align:right;line-height:2.05;font-size:clamp(.9rem,1.5vw,1.05rem);color:#f0eadc;white-space:pre-line}
+.secret-card{max-width:850px;padding:clamp(28px,6vw,60px);border:1px solid #d8b66d;background:#0b2038e8;text-align:center;box-shadow:0 20px 70px #0006}
+.secret-card h2{font-size:clamp(2.8rem,7vw,5rem);font-weight:500;color:var(--gold);margin:0 0 22px}
+.secret-card p{line-height:1.9;color:#f1eadb;font-size:clamp(1rem,2vw,1.15rem)}
+.letter-page{align-items:center;justify-content:center}
+.paper{width:min(920px,100%);max-height:86svh;overflow:auto;background:linear-gradient(135deg,#fff7e6,#eee0c3);color:var(--ink);padding:clamp(24px,6vw,66px);border:8px double #bd9858;box-shadow:0 25px 80px #0009;position:relative}
+.paper:before{content:"✦  ✧  ✦";position:absolute;top:12px;left:0;right:0;text-align:center;color:#b38a4a;letter-spacing:1em}
+.paper h2{font-family:'Vazirmatn',sans-serif;text-align:right;font-size:1.4rem;color:#8b6734;margin:25px 0 16px}
+.paper p{font-family:'Vazirmatn',sans-serif;direction:rtl;text-align:right;line-height:2.05;font-size:clamp(.9rem,1.7vw,1.04rem);margin:0 0 15px}
+.paper .sign{font-family:'Cormorant Garamond',serif;direction:ltr;text-align:left;color:#8b6734;font-size:1.3rem;font-style:italic}
+.footer-nav{display:flex;justify-content:space-between;gap:12px;width:min(920px,100%);margin-top:18px}
+@media(max-width:700px){
+ .page{padding:22px 17px 30px}.menu{justify-content:flex-start;padding-top:13vh}.menu-title{margin:0 auto;text-align:center}.menu-title h1{font-size:clamp(3rem,15vw,5rem)}
+ .menu-nav{margin:10vh auto 0;width:min(290px,88vw)}.menu-nav button{font-size:1.4rem;padding:12px 18px}.corner{right:18px;bottom:18px;font-size:1rem}
+ .back{top:14px;left:14px}.star-grid{gap:15px}.star-panel{padding:17px}
+ .scene{grid-template-columns:1fr;min-height:0}.scene-art{min-height:260px}.scene-copy{padding:24px 22px}.scene-copy p{font-size:.92rem;line-height:1.9}
+ .scene-art.library{min-height:260px}.paper{max-height:82svh;padding:28px 20px 24px;border-width:5px}.paper p{font-size:.88rem;line-height:1.95}
+ .footer-nav{margin-bottom:5px}.footer-nav button{padding:11px 15px;font-size:.85rem}
+}
+@media(max-width:380px){.star-art{width:100px}.star-grid{gap:8px}.star-panel h2{font-size:2rem}.scene-art{min-height:220px}}
+</style>
+</head>
+<body>
+<main id="app">
+<section class="page menu active" id="home">
+  <div class="menu-title"><div class="eyebrow">A little world made for you</div><h1>Happy birthday to ma <span class="line2">sweet angel</span></h1></div>
+  <nav class="menu-nav" aria-label="Main menu">
+    <button onclick="go('welcome')">Play</button>
+    <button onclick="go('our-story')">Our story</button>
+    <button onclick="go('about-u')">About u</button>
+  </nav>
+  <div class="corner">for my favorite person ✧</div>
+</section>
+
+<section class="page center" id="welcome">
+  <button class="back" onclick="go('home')">← Back</button>
+  <div class="welcome-card"><div class="eyebrow">A special place for you</div><h2>Hey pretty angel<br>welcome to ur own place</h2><button onclick="go('stars')">Continue →</button></div>
+</section>
+
+<section class="page center" id="stars">
+  <button class="back" onclick="go('welcome')">← Back</button>
+  <div class="star-wrap">
+    <div class="eyebrow">A tiny choice awaits</div>
+    <div class="star-grid">
+      <div class="star-choice"><div class="star-art" aria-hidden="true"></div><button onclick="chooseStar(1)">Star 1</button></div>
+      <div class="star-choice"><div class="star-art" aria-hidden="true"></div><button onclick="chooseStar(2)">Star 2</button></div>
+    </div>
+    <div class="star-panel"><h2>wifey</h2><p>Choose ur star</p></div>
+  </div>
+</section>
+
+<section class="page center" id="dialogue">
+  <button class="back" onclick="go('stars')">← Back</button>
+  <div class="dialogue-card"><div class="eyebrow" id="star-label">Your star</div><h2>My sweetie lil miracle,</h2><p>seems that ur here n read this,<br>Wanna know the secret?</p><p class="gold">so continue bby</p><button onclick="go('secret')">Continue...</button></div>
+</section>
+
+<section class="page center" id="secret">
+  <button class="back" onclick="go('dialogue')">← Back</button>
+  <div class="secret-card"><div class="eyebrow">Just between us</div><h2>The secret is... you.</h2>
+    <p>Every little detail, every page, every word you see here was made with you in mind.</p>
+    <p>I wanted to create a little world where you could feel special, appreciated, and loved.</p>
+    <p>A place that's yours, where every little corner holds a piece of how much you mean to me.</p>
+    <p>Because if there's one person I'd spend hours creating something like this for, it's you.</p>
+    <button onclick="go('letter')">Open your letter →</button>
+  </div>
+</section>
+
+<section class="page scene-page" id="our-story">
+  <button class="back" onclick="go('home')">← Back</button>
+  <div class="scene">
+    <div class="scene-art sea"><div class="lantern"></div></div>
+    <div class="scene-copy"><div class="eyebrow">A chapter of us</div><h2>Our Story</h2>
+      <p>I wish you could see yourself through my eyes, Yalda.
+
+گاهی فکر می‌کنم چقدر عجیب و در عین حال قشنگه که از بین این همه آدم، مسیر زندگی من به تو رسیده. شاید الان فاصله‌ای بینمون باشه و نتونم تمام لحظه‌هایی رو که دلم می‌خواد کنارت باشم تجربه کنم، اما این فاصله هیچ‌وقت از ارزش بودنت برای من کم نمی‌کنه.
+
+دلم می‌خواد روزهایی رو تجربه کنیم که دیگه لازم نباشه دلتنگی‌هامون رو پشت صفحه‌ی گوشی پنهون کنیم؛ روزهایی که بتونم واقعاً کنارت باشم، باهات بخندم و حتی معمولی‌ترین لحظه‌ها رو با تو زندگی کنم.
+
+اگه قرار بود دوباره تمام مسیر رو از اول طی کنم، باز هم دلم می‌خواست یه جایی از این مسیر به تو برسم.</p>
+      <div class="actions"><button onclick="go('home')">Main menu</button><button onclick="go('about-u')">Continue →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="page scene-page" id="about-u">
+  <button class="back" onclick="go('home')">← Back</button>
+  <div class="scene">
+    <div class="scene-art library"><div class="lantern"></div></div>
+    <div class="scene-copy"><div class="eyebrow">A few words about you</div><h2>About U</h2>
+      <p>Where do I even begin with you?
+
+Yalda, there's something about you that I don't think I'll ever be able to explain completely.
+
+تو فقط دوست‌داشتنی نیستی؛ تو از اون آدم‌هایی هستی که هرچی بیشتر می‌شناسیشون، بیشتر متوجه قشنگی وجودشون می‌شی. طرز فکرت، قلبت، شخصیتت، آرامشت و حتی جزئیات کوچیکی که شاید خودت هیچ‌وقت بهشون توجه نکنی، برای من ارزشمندند.
+
+من عاشق اینم که تو، خودِ خودتی. لازم نیست شبیه هیچ‌کس دیگه‌ای باشی تا خاص باشی. تو با تمام ویژگی‌ها، تفاوت‌ها، عادت‌ها و حتی نقص‌هات، یک آدم فوق‌العاده‌ای.
+
+کاش می‌تونستی برای یک لحظه خودت رو از چشم من ببینی؛ شاید اون‌وقت می‌فهمیدی چرا این‌قدر تحسینت می‌کنم و چرا بودنت برای من این‌همه ارزش داره.
+
+You are so much more than you think you are.
+
+And I hope life is always gentle with you, because someone as wonderful as you deserves all the beautiful things in this world.</p>
+      <div class="actions"><button onclick="go('our-story')">← Our story</button><button onclick="go('home')">Main menu</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="page letter-page" id="letter">
+ <div style="width:min(920px,100%);display:flex;flex-direction:column;align-items:center">
+  <article class="paper">
+   <h2>یلدای من،</h2>
+   <p>راستش نمی‌دونم باید از کجا شروع کنم، چون هرچقدر هم بخوام ازت بنویسم، باز احساس می‌کنم کلمه‌ها برای توضیح دادن احساسی که نسبت بهت دارم کافی نیستن.</p>
+   <p>گاهی به این فکر می‌کنم که چطور ممکنه یک نفر این‌قدر برای آدم مهم بشه؛ چطور ممکنه حضور یک نفر، حتی از پشت یک صفحه، این‌همه معنا داشته باشه. تو برای من فقط یک آدم دوست‌داشتنی نیستی؛ تو کسی هستی که بودنش برام اهمیت داره، کسی که دلم می‌خواد از تمام اتفاق‌های کوچیک و بزرگ زندگیم براش بگم.</p>
+   <p>یلدا، من واقعاً بهت افتخار می‌کنم. به طرز فکرت، به شخصیتت، به چیزهایی که شاید خودت حتی متوجه ارزششون نباشی. به تمام تلاش‌هات، به قوی بودنت و حتی به اون بخش‌های کوچیکی از وجودت که فقط وقتی بیشتر می‌شناسمت می‌تونم ببینمشون.</p>
+   <p>کاش می‌تونستم بعضی وقت‌ها خودت رو از چشم من ببینی. کاش می‌فهمیدی چقدر قشنگی، نه فقط از نظر من، بلکه به خاطر تمام چیزهایی که تو رو تبدیل به آدمی کرده که الان هستی.</p>
+   <p>و می‌دونی چی بیشتر از همه دلم می‌خواد؟ اینکه یه روزی فاصله دیگه بخشی از رابطه‌مون نباشه. اینکه بتونم کنارت باشم، باهات بخندم، روزهای معمولی رو باهات بگذرونم و از همون لحظه‌های ساده‌ای لذت ببرم که شاید برای بقیه هیچ چیز خاصی نباشن، اما برای من چون تو توشونی، ارزشمند می‌شن.</p>
+   <p>نمی‌خوام فقط توی روزهای خوب کنارت باشم؛ دلم می‌خواد توی تمام فصل‌های زندگیت حضور داشته باشم و ببینم چطور به چیزهایی که آرزوشون رو داری می‌رسی.</p>
+   <p>ممنونم که خودتی. ممنونم که وارد زندگی من شدی و اجازه دادی این‌قدر بشناسمت.</p>
+   <p>امیدوارم هیچ‌وقت ارزش خودت رو فراموش نکنی. امیدوارم دنیا باهات مهربون باشه و زندگی چیزهای قشنگی رو که لایقشی سر راهت بذاره.</p>
+   <p>و در آخر، فقط می‌خوام بدونی که بین تمام آدم‌هایی که می‌تونستم بشناسم، تو یکی از قشنگ‌ترین اتفاق‌های زندگی منی.</p>
+   <p>دوستت دارم، بیشتر از چیزی که بتونم توی این چند خط جا بدم.</p>
+   <p class="sign">همیشه،<br>From ur one n only</p>
+  </article>
+  <div class="footer-nav"><button onclick="go('secret')">← Back</button><button onclick="go('home')">Back to beginning</button></div>
+ </div>
+</section>
+</main>
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById(id);if(target){target.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}}
+function chooseStar(n){document.getElementById('star-label').textContent='You chose Star '+n+' ✦';go('dialogue');}
+</script>
+</body>
+</html>
